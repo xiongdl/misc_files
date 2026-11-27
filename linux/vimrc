@@ -1,0 +1,74 @@
+" Vim configuration - Linux / Git / AsciiDoc
+set nocompatible
+set encoding=utf-8
+set fileencodings=utf-8,ucs-bom,gb18030,cp932,latin1
+filetype plugin indent on
+syntax enable
+set background=light
+" Use the matching XTerm ANSI palette, or true color when enabled.
+if filereadable(expand('~/.vim/colors/solarized_modified.vim'))
+  colorscheme solarized_modified
+else
+  colorscheme default
+endif
+set number
+set cursorline
+set ruler
+set showcmd
+set laststatus=2
+set wildmenu
+set scrolloff=5
+set sidescrolloff=5
+set showmatch
+set hidden
+set backspace=indent,eol,start
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set expandtab
+set autoindent
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set history=1000
+set splitbelow
+set splitright
+set mouse=a
+set nowrap
+set noerrorbells
+" Persistent undo, backup and swap outside project directories
+if exists('*mkdir')
+  for s:dir in ['undo', 'backup', 'swap']
+    if !isdirectory(expand('~/.vim/' . s:dir))
+      call mkdir(expand('~/.vim/' . s:dir), 'p', 0700)
+    endif
+  endfor
+endif
+set directory=~/.vim/swap//
+set backupdir=~/.vim/backup//
+set backup
+if has('persistent_undo')
+  set undodir=~/.vim/undo//
+  set undofile
+endif
+" File type settings
+augroup project_filetypes
+  autocmd!
+  autocmd BufRead,BufNewFile *.adoc,*.asciidoc setfiletype asciidoc
+  autocmd FileType asciidoc,markdown,text setlocal wrap linebreak spelllang=en_us
+  autocmd FileType yaml,json,html,css,javascript,typescript setlocal tabstop=2 shiftwidth=2 softtabstop=2 expandtab
+  autocmd FileType make setlocal noexpandtab tabstop=8 shiftwidth=8 softtabstop=0
+augroup END
+" Leader shortcuts (Space)
+let mapleader=' '
+nnoremap <leader>w :write<CR>
+nnoremap <leader>q :quit<CR>
+nnoremap <leader>h :nohlsearch<CR>
+nnoremap <leader>n :set relativenumber!<CR>
+nnoremap <leader>e :Explore<CR>
+" Clipboard support when compiled into Vim
+if has('clipboard')
+  vnoremap <leader>y "+y
+  nnoremap <leader>p "+p
+endif

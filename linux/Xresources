@@ -1,0 +1,46 @@
+! XTerm - Modified Solarized Light - high contrast
+XTerm*locale: true
+XTerm*utf8: 1
+XTerm*termName: xterm-256color
+XTerm*geometry: 100x25
+XTerm*renderFont: true
+XTerm*faceName: DejaVu Sans Mono:antialias=true
+XTerm*faceNameDoublesize: Noto Sans Mono CJK SC:antialias=true
+XTerm*faceSize: 16
+XTerm*internalBorder: 10
+XTerm*background: #FDF6E3
+XTerm*foreground: #36454F
+XTerm*cursorColor: #36454F
+XTerm*cursorBlink: false
+XTerm*scrollBar: true
+XTerm*rightScrollBar: true
+XTerm*saveLines: 10000
+XTerm*scrollTtyOutput: false
+XTerm*scrollKey: true
+XTerm*selectToClipboard: true
+XTerm*trimSelection: true
+XTerm*visualBell: false
+XTerm*bellIsUrgent: false
+! Custom high-contrast ANSI palette
+XTerm*color0: #36454F
+XTerm*color1: #B43824
+XTerm*color2: #426B24
+XTerm*color3: #916500
+XTerm*color4: #185B9D
+XTerm*color5: #A62D68
+XTerm*color6: #207A73
+XTerm*color7: #68777C
+XTerm*color8: #586E75
+XTerm*color9: #AD451B
+XTerm*color10: #52772C
+XTerm*color11: #956A13
+XTerm*color12: #2168AD
+XTerm*color13: #5959A6
+XTerm*color14: #287E77
+XTerm*color15: #303030
+! Keyboard shortcuts
+XTerm*VT100.translations: #override \n\
+    Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+    Ctrl Shift <Key>V: insert-selection(CLIPBOARD) \n\
+    Ctrl <Key>plus: larger-vt-font() \n\
+    Ctrl <Key>minus: smaller-vt-font()
